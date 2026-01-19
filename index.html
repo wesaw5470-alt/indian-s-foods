@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Indian Foods</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#fff8f0;
+}
+
+header{
+  background:#d35400;
+  color:white;
+  text-align:center;
+  padding:15px;
+  font-size:24px;
+}
+
+.slider{
+  position:relative;
+  width:100%;
+  height:340px;
+  overflow:hidden;
+}
+
+.slide{
+  display:none;
+  position:relative;
+}
+
+.slide img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+}
+
+.text{
+  position:absolute;
+  bottom:20px;
+  left:15px;
+  right:15px;
+  background:rgba(0,0,0,0.65);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+}
+
+.prev, .next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.6);
+  color:white;
+  border:none;
+  font-size:24px;
+  padding:10px;
+  cursor:pointer;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+.content{
+  padding:15px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:8px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+footer{
+  background:#d35400;
+  color:white;
+  text-align:center;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🍛 Индийская кухня</header>
+
+<div class="slider">
+
+  <div class="slide">
+    <img src="butter.jpg">
+    <div class="text">
+      <h3>Butter Chicken (Мург Махани)</h3>
+      <p>
+        Курица в нежном сливочно-томатном соусе.
+        Одно из самых известных блюд Северной Индии.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="biryani.jpg">
+    <div class="text">
+      <h3>Biryani (Бирьяни)</h3>
+      <p>
+        Ароматный рис басмати с мясом, шафраном и специями.
+        Праздничное и сытное блюдо.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="samosa.jpg">
+    <div class="text">
+      <h3>Samosa (Самоса)</h3>
+      <p>
+        Хрустящая уличная закуска с картофельной начинкой.
+        Очень популярна по всей Индии.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="tikka.jpg">
+    <div class="text">
+      <h3>Chicken Tikka</h3>
+      <p>
+        Кусочки курицы, маринованные в йогурте и специях,
+        приготовленные в печи тандур.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="naan.jpg">
+    <div class="text">
+      <h3>Naan</h3>
+      <p>
+        Мягкая традиционная индийская лепёшка,
+        подаётся к большинству блюд.
+      </p>
+    </div>
+  </div>
+
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+  <button class="next" onclick="changeSlide(1)">❯</button>
+
+</div>
+
+<div class="content">
+
+  <div class="card">
+    <h3>Особенности индийской кухни</h3>
+    <p>
+      Индийская кухня отличается обилием специй,
+      разнообразием вкусов и ароматов.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Полезные свойства</h3>
+    <p>
+      Многие специи обладают лечебными свойствами
+      и улучшают пищеварение.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+© 2026 Indian Foods
+</footer>
+
+<script>
+let index = 0;
+showSlide(index);
+
+function showSlide(n){
+  let slides = document.getElementsByClassName("slide");
+  if(n >= slides.length){ index = 0; }
+  if(n < 0){ index = slides.length - 1; }
+
+  for(let i=0;i<slides.length;i++){
+    slides[i].style.display = "none";
+  }
+  slides[index].style.display = "block";
+}
+
+function changeSlide(n){
+  index += n;
+  showSlide(index);
+}
+</script>
+
+</body>
+</html>
